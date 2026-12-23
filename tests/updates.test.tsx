@@ -157,7 +157,8 @@ test('a version that comes out after an install is offered too', async ($, on) =
   await clock.advance(3000)
   expect((await look($)).lines[0]).toBe('[●] v99.0.0 installed')
   gh.version = '99.1.0'
-  await clock.advance(6 * 3_600_000)
+  await press($, 'check-updates')
+  await clock.advance(1200)
   expect((await look($)).lines[0]).toBe('[●] ‹New version v99.1.0 · Update›')
 })
 

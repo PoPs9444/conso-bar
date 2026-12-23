@@ -81,7 +81,7 @@ The panel is tuned to the pixel. A few rules keep it that way:
 
 1. Bump `version` in `.claude-plugin/plugin.json` **and** the `VERSION` constant in `hooks/register.tsx` (the CI checks that they match).
 2. Add the version to [CHANGELOG.md](CHANGELOG.md).
-3. Push to `main`, then create a GitHub release named `Conso vX.Y.Z` with the tag `vX.Y.Z`. Every installed copy shows the update banner within 6 hours.
+3. Push to `main`, then create a GitHub release named `vX.Y.Z`, with the same tag. Every installed copy shows the update banner within 6 hours.
 
 ## Code of conduct
 
