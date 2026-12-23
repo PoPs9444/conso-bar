@@ -44,32 +44,38 @@ claude plugin test .
 
 | Path | What it holds |
 | --- | --- |
-| `hooks/register.tsx` | The events Conso listens to, the panel layout and its buttons |
-| `hooks/dashboard.ts` | The limit, context, history and update cards, drawn in SVG |
-| `hooks/agents.ts` | The live agents card |
+| `hooks/register.tsx` | The events Conso listens to, its timers, and what each button does |
+| `hooks/panel.tsx` | The panel's layout: every card, Customize, the update line, the columns |
+| `hooks/art.tsx` | The rings, bars and small signs, in SVG, and in characters for the terminal |
+| `hooks/color.ts` | Every color, in a palette for dark, one for light, and one that reads on both |
+| `hooks/format.ts` | How amounts, tokens and times are written |
 | `hooks/i18n.ts` | Every text the panel shows, in every language |
-| `hooks/system.ts` | The System card's commands, reading what they print on macOS, Linux and Windows, and the apps that use the most |
-| `hooks/pricing.ts` | Public model prices, for the agents' estimated cost |
+| `hooks/limits.ts` | The two limits: time gone, forecast, Anthropic's answer |
+| `hooks/ledger.ts` | What each day cost, across conversations |
+| `hooks/agents.ts` | The agents: names, levels, which rows show |
+| `hooks/pricing.ts` | Public model prices, for a version of Claude Code that does not give an agent's cost |
+| `hooks/system.ts` | The commands that measure the machine on macOS, Linux and Windows, and what they print |
 | `types/index.d.ts` | The values Conso keeps, and their types |
-| `tests/band.test.tsx` | The tests |
-| `docs/` | The README images, drawn with Conso's own code |
+| `tests/` | The tests, by subject; `tests/kit.tsx` holds what they share |
+| `docs/` | The README pictures, in light and dark |
 
 ## Design rules
 
 The panel is tuned to the pixel. A few rules keep it that way:
 
-- **Every drawing has a fixed height.** The panel redraws every second while an agent runs; a drawing without a height collapses for an instant and throws the scroll back to the top.
-- **Every `Svg` has a non-empty `alt`.** The desktop app does not show a drawing without one.
-- **Text never overlaps.** Anything that may not fit goes through `fadeRight`, which fades it out at the drawing's real edge.
-- **Color is for the numbers that matter.** Percentages go from green to red as they near 100%, model names take their family's color, and everything else stays neutral.
-- **Write only what changed.** Every write to Conso's state redraws the panel, so unchanged values are never written again.
+- **Words are text, SVG is for drawings.** Text takes the app's own font, size and colors; only the rings, the bars and the small signs are drawn.
+- **Text never overlaps.** What may run out of room goes through `room` in `panel.tsx`: it shrinks, and its text ends in an ellipsis. Figures never shrink.
+- **Color is for the numbers that matter.** Percentages go from green to red as they near 100%, model names take their family's color, and everything else stays neutral. Colors come from `color.ts`, never written in place.
+- **Every drawing has a fixed height and a non-empty `alt`.** Without a height, it collapses for an instant while it loads and throws the scroll back to the top; without an `alt`, the desktop app does not show it.
+- **Write only what changed.** Every write to Conso's state redraws the panel, so unchanged values are never written again, and a button that looks the same is handed back as it was.
+- **One wrong prop empties the whole panel.** The engine checks it after Conso has answered (a width of `33.3%` is refused, `33%` is not). `tests/panel.test.tsx` draws every state on every surface: add yours there.
 
 ## Adding a language
 
 1. Add the language's code to `Lang` in `types/index.d.ts`.
 2. In `hooks/i18n.ts`, add a `Strings` object with every text translated, add it to `STRINGS`, and list the language's names and code in `NAMES`.
-3. Add a test in `tests/band.test.tsx` that sets Claude Code's `language` to it and checks a few texts.
-4. Check that long words still fit: titles fade out before the time on the right, but buttons do not.
+3. Add a test in `tests/look.test.tsx` that sets Claude Code's `language` to it and checks a few texts.
+4. Check that long words still fit: names end in an ellipsis, but buttons do not.
 
 ## Releasing
 

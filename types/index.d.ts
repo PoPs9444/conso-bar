@@ -24,7 +24,7 @@ export type AgentRun = {
   isLinked: boolean
   // start of its prompt, to recognize it at its first turn
   prompt?: string
-  // estimated cost at list price
+  // its cost as the engine counts it, or Conso's own estimate at list price
   usd: number
   // stop requested from the panel: the agent finishes at its next step
   isStopping?: boolean
@@ -35,10 +35,11 @@ export type Day = { date: string; usd: number }
 
 // Update from GitHub
 export type UpdateState = {
+  // the version GitHub had at the last check
   latest?: string
-  // checking: asking GitHub; current: no newer version; running: installing;
-  // done: installed, active from the next conversation; error: the last check
-  // or install failed
+  // checking: asking GitHub; current: checked, nothing newer; running:
+  // installing; done: `latest` is installed, active from the next conversation;
+  // error: the last check or install failed
   status: 'idle' | 'checking' | 'current' | 'running' | 'done' | 'error'
   // why the last check or install failed, shown under the panel
   message?: string
@@ -76,6 +77,10 @@ export type SystemStats = {
 // The languages the panel speaks; English unless Claude Code is set to another
 export type Lang = 'en' | 'fr' | 'es' | 'de' | 'it' | 'pt'
 
+// The app's color mode, for the figures that take a color; `any` where it is
+// not known: colors that read on both
+export type Mode = 'dark' | 'light' | 'any'
+
 declare module 'claude-code' {
   interface PluginState {
     'conso-bar': {
@@ -96,6 +101,7 @@ declare module 'claude-code' {
       appSort: AppSort | null
       isCustomizing: boolean
       lang: Lang
+      mode: Mode
       system: SystemStats | null
     }
   }

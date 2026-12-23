@@ -2,6 +2,29 @@
 
 Every notable change to Conso. Versions follow [semantic versioning](https://semver.org).
 
+## [0.33.0] - 2026-12-23
+
+### Added
+- **A new look.** Every card is redrawn with the app's own text and spacing: large figures for what matters, more air, names and numbers that line up. The limits stand side by side, History names its days, and a finished agent takes two lines instead of three.
+- **Light and dark.** Each mode has its own colors, picked to stay readable, and the panel follows the Claude app when it changes.
+- **How far into the window you are.** A mark on each limit's bar shows how much of the 5 hours or the week has gone by.
+- **Columns when there is room.** In a wide panel or the whole window, the cards stand in two or three columns.
+- **The panel in the terminal.** `/conso` opens it there too, drawn in characters.
+
+### Improved
+- **The real cost of each agent**, as Claude Code counts it. Where it is not given, the estimate uses the latest prices, model by model.
+- **Lighter.** A redraw takes three to seven times less time, and with two dozen agents on show it weighs 80 KB instead of 140.
+- **Dropped connections are handled.** When GitHub cannot be reached, Conso asks again by itself, then says so in plain words instead of showing a raw error, and checks again ten minutes later.
+- **Plainer words.** "Runs out in 20h" and "Limit reached" instead of a percentage to work out, a tool's name without its server's, and one line for the version and its buttons.
+
+### Fixed
+- **Days counted far too high in History.** A conversation forked, or continued under a new id, arrives with the total of the one it comes from; that total was added again to the day. It now counts from where it starts. Days already recorded too high stay so until they leave the 7 days.
+- **No spending lost** when two conversations count at the same moment.
+- **Update never stays stuck** on "installing" or "checking" after a reload, no longer says "ready" once the new version runs, and offers a version that comes out after another was installed.
+- **Times left keep moving** with the System card hidden.
+- **An agent whose turn was cut short** no longer counts on as running.
+- **A day no longer repeats or goes missing** in History when the clocks change.
+
 ## [0.32.0] - 2026-11-22
 
 ### Added

@@ -17,7 +17,10 @@ Rate limits, context, costs, live agents and your machine's load, right next to 
 
 <br>
 
-<img src="docs/panel.svg" alt="The Conso panel: system load by app, 5-hour and weekly limits, context, cost history and running agents" width="372">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+  <img src="docs/panel-light.png" alt="The Conso panel: system load by app, 5-hour and weekly limits, context, cost history and running agents" width="340">
+</picture>
 
 </div>
 
@@ -32,44 +35,68 @@ Claude Code's limits usually show up when you hit them. Conso keeps them in sigh
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <img src="docs/shot-system.svg" alt="The System card on an M4 Max: the chip's temperature, CPU, GPU and memory rings cut by app, and the apps ranked by GPU" width="372"><br>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/system-dark.png">
+        <img src="docs/system-light.png" alt="The System card on an M4 Max: the chip's temperature, CPU, GPU and memory rings cut by app, and a table of the four apps that use the most" width="372">
+      </picture><br>
       <sub><b>Your machine, app by app.</b> Click CPU, GPU or RAM to rank the apps by it.</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <img src="docs/shot-limits.svg" alt="The Limits, Context and History cards" width="372"><br>
-      <sub><b>Limits, context and cost.</b> Both limits with their forecast, the context bar and the week's spend.</sub>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/limits-dark.png">
+        <img src="docs/limits-light.png" alt="The Limits, Context and History cards" width="372">
+      </picture><br>
+      <sub><b>Limits, context and cost.</b> Where each limit stands, and where it is heading.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top">
-      <img src="docs/shot-agents.svg" alt="The Agents card with two running agents and a finished one" width="372"><br>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/agents-dark.png">
+        <img src="docs/agents-light.png" alt="The Agents card with two running agents and a finished one" width="372">
+      </picture><br>
       <sub><b>Live agents.</b> Model, effort, current tool, tokens and cost, with Stop at hand.</sub>
     </td>
     <td align="center" valign="top">
-      <img src="docs/shot-customize.svg" alt="Customize mode: arrows to move each card, Hide and Show" width="372"><br>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/customize-dark.png">
+        <img src="docs/customize-light.png" alt="Customize: arrows to move each card, Hide and Show" width="372">
+      </picture><br>
       <sub><b>Make it yours.</b> Move the cards, hide the ones you do not need.</sub>
     </td>
   </tr>
 </table>
 
+Widen the panel, or give it the whole window, and the cards stand in columns:
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/wide-dark.png">
+  <img src="docs/wide-light.png" alt="The Conso panel twice as wide: the cards in three columns" width="800">
+</picture>
+
+</div>
+
 ## Features
 
 | Feature | What it does |
 | --- | --- |
-| **Limits at a glance** | Your 5-hour and weekly usage, the time until each resets, and a forecast at your average pace. |
+| **Limits at a glance** | Your 5-hour and weekly usage, how far into each window you are, the time until it resets, and a forecast at your average pace. |
 | **Context and Compact** | How full the context window is, and a **Compact** button that runs `/compact` for you. |
-| **Your machine** | CPU, GPU and memory, each cut into colored quarters for the apps using the most, sortable by any of the three, refreshed every few seconds. |
+| **Your machine** | CPU, GPU, memory and temperature, each ring cut into a colored slice for the apps using the most, sortable by any of the three, refreshed every few seconds. |
 | **Cost history** | Today's cost and the last 7 days, across all your sessions. |
-| **Live agents** | Model, effort, duration, current tool, tokens and estimated cost for every agent. **Stop** ends one cleanly. |
+| **Live agents** | Model, effort, duration, current tool, tokens and cost for every agent. **Stop** ends one cleanly. |
+| **At home in the app** | The app's own text and spacing, colors tuned for its light and dark modes, one to three columns depending on the room. |
 | **Your language** | English, French, Spanish, German, Italian or Portuguese, picked from Claude Code's own settings. |
 | **One-click updates** | A line when a new version is out: click it and it installs in the background, without touching your conversation. |
-| **Private and light** | Nothing leaves your machine, and the panel repaints only what changed. |
+| **Private and light** | Nothing about your work leaves your machine, and the panel repaints only what changed. |
 
 ## Installation
 
 | Requirement | Details |
 | --- | --- |
-| Claude Code | A version that supports mods |
+| Claude Code | 2.1.316 or later |
 | Plan | Pro or Max for the 5-hour and weekly limits. Without one, the panel shows the session cost instead. |
 
 From a terminal, add this repository as a plugin source:
@@ -94,26 +121,28 @@ Restart Claude Code. The **Conso** panel opens on the right at the start of ever
 
 | Card | What it shows |
 | --- | --- |
-| **System** | Three rings for CPU, GPU and memory in use, each cut into a colored quarter per app, and a table of the four apps using the most with their share of each, colored from green to red as it nears the whole machine. Click its **CPU**, **GPU** or **RAM** header to rank them by that column. The temperature sits on the title's line, from green to red as it heats up: the whole chip on a Mac, where CPU and GPU share it; the processor and the graphics card on Linux; an NVIDIA card on Windows. |
-| **Limits** | Your 5-hour and weekly usage in one card: a green-to-red ring for each, the time until it resets, a forecast, and the session cost. |
+| **System** | Three rings for CPU, GPU and memory in use, each cut into a colored slice per app, and a table of the four apps using the most with their share of each, colored from green to red as it nears the whole machine. Click its **CPU**, **GPU** or **RAM** header to rank them by that column. The temperature sits on the title's line, from green to red as it heats up: the whole chip on a Mac, where CPU and GPU share it; the processor and the graphics card on Linux; an NVIDIA card on Windows. |
+| **Limits** | Your 5-hour and weekly usage side by side, from green to red, with the time until each resets. On its bar, a small mark shows how much of the window has gone by: as long as the bar stops short of it, the limit lasts until the reset. Below, the forecast: what you will have used at the reset, or when the limit runs out. The session cost sits on the title's line. |
 | **Context** | Percentage and tokens used out of the window, a green-to-red gradient bar, and the **Compact** button. |
-| **History** | Today's cost, the last 7 days' total, and a small bar per day, from green for a light day to red for the heaviest. |
+| **History** | Today's cost, the last 7 days' total, and a bar per day, from green for a light day to red for the heaviest. |
 | **Agents** | The session's agents, live: running ones first, then the latest finished. Past ten, **Show more** adds twenty at a time and **Show less** folds the list back. |
 
 Color is kept for the numbers that matter: percentages turn from green to red as they approach 100%, each model family has its own color (Fable red, Opus violet, Sonnet blue, Haiku teal), and each app in the System card keeps its color while it stays among the top four.
 
-In the terminal, Conso shows a compact bar above the prompt with the same figures.
+The colors follow the light or dark mode of the Claude app.
+
+In the terminal, Conso shows a compact bar above the prompt with the same figures, and `/conso` opens the whole panel, drawn in characters.
 
 ### Actions
 
-- **`/conso`** reopens the panel if you closed it.
+- **`/conso`** opens the panel, or brings it back if you closed it.
 - **Compact** runs `/compact` in the conversation, exactly as if you typed it. If Claude is busy, it runs as soon as the reply ends.
 - **Stop**, next to a running agent, ends it cleanly: it can no longer start tools and hands back at its next step. A command already running finishes first, so nothing is left half done.
 - **Clear** removes finished agents to free up space.
 
 ### Customize the layout
 
-Click **Customize** at the bottom of the panel: each card shows **↑** and **↓** to move it, and **Hide** to take it off the panel. A hidden card keeps its place and shows **Show** to bring it back. Click **Done** at the top when you are finished. Your layout is remembered in every conversation.
+Click **Customize** at the bottom of the panel: every card is listed with **↑** and **↓** to move it, and **Hide** to take it off the panel. A hidden card keeps its place, and **Show** brings it back. Click **Done** at the top when you are finished. Your layout is remembered in every conversation.
 
 ## Languages
 
@@ -131,11 +160,14 @@ Missing yours? [Adding a language](CONTRIBUTING.md#adding-a-language) takes one 
 
 ## Updates
 
-<img src="docs/update.svg" alt="The &quot;New version · Update&quot; line: click it to update" width="372">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/update-dark.png">
+  <img src="docs/update-light.png" alt="The &quot;New version · Update&quot; line: click it to update" width="372">
+</picture>
 
 A few seconds after a session starts, then every 6 hours, Conso checks this repository for a newer version. When there is one, a line appears at the top of the panel: **New version v… · Update**. Click it and Conso installs the new version in the background with Claude Code's own commands, a small wheel turning meanwhile. It finds Claude Code's command line by itself, the copy inside the desktop app included, so no `claude` command is needed in your terminal. Nothing is posted in your conversation and nothing reloads under it: the new version takes effect in your next conversation.
 
-The bottom of the panel shows your version with a status dot (green: up to date or installed, blue: new version, red: the check failed) and a permanent **Check for updates** button; while it checks, a small wheel turns.
+The bottom of the panel shows your version with a status dot (green: up to date or installed, blue: new version, red: the check failed), and **Check** asks for a newer one right away.
 
 To update by hand:
 
@@ -151,8 +183,8 @@ claude plugin update conso-bar@conso-bar
 
 - **Limits** come from Anthropic, in whole percentages: with every model reply, and every 5 minutes while the panel or the terminal bar is on screen, through the same request as `/usage`. So they follow what you use on other devices and on claude.ai without a message. One conversation asks for all of them, and the others pick its reading up within a minute.
 - **Forecast** uses your average pace since the window started, nights and breaks included, so a burst of activity does not make it run away. It appears after 30 minutes for the 5-hour limit and after 24 hours for the weekly one.
-- **Session cost and history** use the total Claude Code computes at public API prices, the same figure as `/cost`. On a subscription this is not what you pay: it is what the same usage would cost pay-as-you-go.
-- **Agent cost** is an estimate from each agent's tokens and the models' public prices, listed in [`hooks/pricing.ts`](hooks/pricing.ts).
+- **Session cost and history** use the total Claude Code computes at public API prices, the same figure as `/cost`. What it grew by goes to the day it grew; a conversation resumed, forked or copied counts from where it starts, so nothing is counted twice. On a subscription this is not what you pay: it is what the same usage would cost pay-as-you-go.
+- **Agent cost** is the one Claude Code keeps for each agent, in the same way. Where a version does not give it, it is an estimate from the agent's tokens and the models' public prices, listed in [`hooks/pricing.ts`](hooks/pricing.ts).
 
 ## Privacy
 
@@ -163,7 +195,7 @@ Everything Conso computes and stores stays on your machine. It makes two network
 
 For the **System** card, it runs one short command every 5 seconds in the desktop app, using only what the system ships with: `iostat`, `ioreg`, `vm_stat`, `sysctl` and `ps` on macOS, with the chip's temperature sensors read through `osascript`, no admin rights needed; `/proc`, the `/sys/class/hwmon` sensors and `ps` (and `nvidia-smi` when present) on Linux; PowerShell (and `nvidia-smi` when present) every 10 seconds on Windows. The names of the apps it lists never leave the panel.
 
-To pick its language, it reads Claude Code's `language` setting and, in the desktop app, the single `locale` key of the Claude app's settings file, extracted with the system's own `plutil` (macOS) or PowerShell (Windows), so nothing else in that file ever reaches Conso.
+To pick its language and its colors, it reads Claude Code's `language` setting, two keys of the Claude app's settings file (`locale` and `userThemeMode`), and the system's own light or dark setting. The two keys are extracted with the system's own tools (`plutil` on macOS, `sed` on Linux, PowerShell on Windows), so nothing else in that file ever reaches Conso.
 
 ## FAQ
 
@@ -182,7 +214,7 @@ It moves on its own: while the panel or the bar is on screen, Conso reads your u
 <details>
 <summary><b>Does Conso slow Claude Code down?</b></summary>
 <br>
-No. The conversation's replies never pass through Conso: it only follows agents' steps. It writes only when a figure changes, and when nothing moved it hands the app the very same drawing, so nothing is repainted. The System card's reading is one short command every 5 seconds, a fraction of a percent of one core, and none at all if you hide the card.
+No. The conversation's replies never pass through Conso: it only follows agents' steps. It writes only when a figure changes, and when nothing moved it hands the app the very same drawing, so nothing is repainted. The System card's reading is one short command every 5 seconds, about a tenth of a second of one core's time on a Mac, and none at all if you close the panel or hide the card.
 </details>
 
 <details>

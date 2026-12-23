@@ -15,9 +15,14 @@ concurrency:
 
 jobs:
   test:
-    name: Validate and test
+    name: Claude Code ${{ matrix.claude }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version Conso supports, and a recent one
+        claude: ['2.1.316', '2.1.355']
     env:
       DISABLE_AUTOUPDATER: '1'
       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
@@ -29,7 +34,7 @@ jobs:
           node-version: 22
 
       - name: Install Claude Code
-        run: npm install --global @anthropic-ai/claude-code@2.1.316
+        run: npm install --global @anthropic-ai/claude-code@${{ matrix.claude }}
 
       - name: Validate the plugin
         run: claude plugin validate .
